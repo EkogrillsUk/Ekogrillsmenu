@@ -460,7 +460,7 @@
               </label>
               <select id="festive-tier-select" class="w-full bg-bbq-dark border border-bbq-gold text-white text-sm font-bold rounded-lg px-3.5 py-2.5 outline-none">
                 <option value="100" data-label="Standard Feast (Serves 6)">Standard Feast (Serves 6) — £100.00</option>
-                <option value="120" data-label="Deluxe Showstopper (Serves 8 + Extra Lamb &amp; Suya)">Deluxe Showstopper (Serves 8) — £120.00</option>
+                <option value="115" data-label="Deluxe Showstopper (Serves 8 + Extra Lamb &amp; Suya)">Deluxe Showstopper (Serves 8) — £115.00</option>
               </select>
             </div>
 
@@ -490,43 +490,61 @@
       <div class="border-b border-bbq-goldDark/50 pb-4 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-widest text-bbq-redBright block mb-1">
-            Interactive Customizer
+            Interactive Portion Customizer
           </span>
           <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-bbq-gold tracking-wide">
             5. BUILD YOUR OWN PLATTER
           </h2>
-          <p class="text-sm text-bbq-goldLight/80 mt-1">Fully customizable platters tailored to your taste.</p>
+          <p class="text-sm text-bbq-goldLight/80 mt-1">
+            Use the <strong class="text-white">-</strong> and <strong class="text-white">+</strong> buttons to choose exact quantities of each protein (Minimum 3 protein portions total).
+          </p>
         </div>
-        <div class="bg-bbq-black border border-bbq-gold px-4 py-2 rounded-xl text-right">
-          <span class="text-xs text-gray-400 block">Selected Proteins: <strong id="builder-count" class="text-bbq-gold">0 / 6</strong> (Min 3)</span>
-          <span class="font-serif text-xl font-black text-white">Total: <span id="builder-total" class="text-bbq-gold">£0.00</span></span>
+        <div class="bg-bbq-black border border-bbq-gold px-4 py-2.5 rounded-xl text-right flex flex-col items-end gap-1">
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-gray-400">Total Protein Portions: <strong id="builder-count" class="text-bbq-gold">0</strong> (Min 3)</span>
+            <button type="button" id="reset-builder-btn" class="text-[11px] font-bold text-gray-400 hover:text-bbq-redBright underline cursor-pointer">
+              Reset
+            </button>
+          </div>
+          <span class="font-serif text-xl font-black text-white">Platter Subtotal: <span id="builder-total" class="text-bbq-gold">£0.00</span></span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Step 1: Choose 3 to 6 Proteins -->
+        <!-- Step 1: Choose Protein Quantities -->
         <div class="lg:col-span-7 space-y-4">
           <h3 class="font-serif text-lg font-bold text-bbq-redBright uppercase tracking-wider">
-            Step 1: Choose 3 to 6 Proteins
+            Step 1: Choose Protein Portions (Min 3 Portions)
           </h3>
-          <div id="builder-proteins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="builder-proteins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
         </div>
 
-        <!-- Step 2: Choose Your Signature Sides & Add -->
+        <!-- Step 2: Choose Your Signature Sides & Live Summary -->
         <div class="lg:col-span-5 space-y-6">
           <div class="space-y-3">
             <h3 class="font-serif text-lg font-bold text-bbq-redBright uppercase tracking-wider">
-              Step 2: Choose Your Signature Sides
+              Step 2: Add Signature Sides (Optional)
             </h3>
-            <p class="text-xs text-gray-400">Select signature sides to accompany your platter (£3.50 each):</p>
+            <p class="text-xs text-gray-400">Add signature sides to accompany your platter (£3.50 per portion):</p>
             <div id="builder-sides-list" class="space-y-2.5"></div>
           </div>
 
-          <div class="bg-bbq-black border border-bbq-goldDark/50 rounded-xl p-5 space-y-4">
-            <div class="flex justify-between items-center text-sm">
-              <span class="text-gray-400">Platter Status:</span>
-              <span id="builder-status-text" class="font-bold text-bbq-gold">Select at least 3 proteins</span>
+          <!-- Live Custom Platter Summary Box -->
+          <div class="bg-bbq-black border border-bbq-goldDark/60 rounded-xl p-5 space-y-4">
+            <div class="border-b border-bbq-border pb-2.5 flex items-center justify-between">
+              <span class="font-serif text-sm font-bold text-bbq-gold uppercase tracking-wider">Live Platter Breakdown</span>
+              <span id="builder-pieces-badge" class="text-[11px] font-bold bg-bbq-gold/15 text-bbq-goldLight px-2.5 py-0.5 rounded-full">0 portions</span>
             </div>
+
+            <div id="builder-live-breakdown" class="text-xs text-gray-300 space-y-1.5 min-h-[44px]">
+              <p class="text-gray-500 italic">No portions selected yet. Tap + on any protein to start building.</p>
+            </div>
+
+            <div class="flex justify-between items-center text-sm pt-2 border-t border-bbq-border">
+              <span class="text-gray-400">Platter Status:</span>
+              <span id="builder-status-text" class="font-bold text-bbq-gold">Add at least 3 protein portions</span>
+            </div>
+
             <button type="button" id="add-custom-platter-btn" disabled class="w-full bg-bbq-red disabled:bg-gray-800 disabled:text-gray-500 disabled:border-gray-700 hover:bg-bbq-redBright text-white font-extrabold py-3.5 px-5 rounded-xl border border-bbq-gold transition cursor-pointer">
               Add Custom Platter to Order
             </button>
@@ -655,21 +673,24 @@
       <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
 
       <!-- Checkout Controls -->
-      <div class="p-5 border-t border-bbq-goldDark/50 bg-bbq-black space-y-4">
+      <div class="p-5 border-t border-bbq-goldDark/50 bg-bbq-black space-y-3.5">
         <!-- Delivery & Holiday Notice -->
         <div class="bg-bbq-card border border-bbq-gold/60 rounded-xl p-3 text-xs text-bbq-goldLight space-y-1">
           <p class="font-bold text-bbq-gold"><i class="fa-solid fa-truck-fast mr-1"></i> Delivery &amp; Festive Pre-Order Info:</p>
           <p class="text-gray-300 leading-relaxed">
-            For delivery orders, you may arrange your own courier pickup or we can dispatch via <strong>Uber Delivery at an extra cost</strong>. Pre-book Christmas &amp; New Year platters early to lock in your slot!
+            For delivery orders, choose <strong>Pickup</strong>, arrange your <strong>Own Courier</strong>, or request <strong>Uber Delivery (at extra cost)</strong>.
           </p>
         </div>
+
+        <input type="text" id="order-customer-name" placeholder="Your Name (e.g., Tunde / Sarah)" class="w-full bg-bbq-dark border border-bbq-border focus:border-bbq-gold rounded-lg px-3 py-2 text-xs text-white placeholder-gray-500 outline-none">
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="order-fulfillment" class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Collection / Delivery</label>
             <select id="order-fulfillment" class="w-full bg-bbq-dark border border-bbq-border text-white text-xs font-semibold rounded-lg px-2.5 py-2 outline-none">
-              <option value="Customer Pickup / Own Courier">Self Pickup / Own Courier</option>
-              <option value="Uber Delivery (Extra Cost)">Uber Delivery (Extra Cost)</option>
+              <option value="Pickup">Pickup</option>
+              <option value="Customer's Own Courier">Customer's Own Courier</option>
+              <option value="Uber Delivery (at extra cost)">Uber Delivery (at extra cost)</option>
               <option value="Christmas Day Pre-Order (25 Dec)">🎄 Christmas Day Pre-Order (25 Dec)</option>
             </select>
           </div>
@@ -683,7 +704,7 @@
           </div>
         </div>
 
-        <input type="text" id="order-notes" placeholder="Add delivery postcode, preferred date/time, or allergy notes..." class="w-full bg-bbq-dark border border-bbq-border focus:border-bbq-gold rounded-lg px-3 py-2 text-xs text-white placeholder-gray-500 outline-none">
+        <input type="text" id="order-notes" placeholder="Preferred date/time, delivery postcode, or allergy notes..." class="w-full bg-bbq-dark border border-bbq-border focus:border-bbq-gold rounded-lg px-3 py-2 text-xs text-white placeholder-gray-500 outline-none">
 
         <div class="flex items-center justify-between pt-1">
           <span class="text-sm font-bold text-gray-400">Estimated Subtotal</span>
@@ -706,12 +727,18 @@
   <div id="mixed-tray-modal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
     <div class="bg-bbq-dark border-2 border-bbq-gold rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-bbq-border pb-3">
-        <h3 class="font-serif text-xl font-extrabold text-bbq-gold">MIXED PROTEIN TRAY — £68.00</h3>
+        <h3 class="font-serif text-xl font-extrabold text-bbq-gold">MIXED PROTEIN TRAY — £80.00</h3>
         <button type="button" id="close-mixed-modal" class="text-gray-400 hover:text-white text-lg cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
-      <p class="text-xs text-gray-300">Select <strong class="text-bbq-gold">4 proteins of your choice</strong> for this customized crowd-pleaser tray:</p>
+      <div class="space-y-2">
+        <p class="text-xs text-gray-300">Select <strong class="text-bbq-gold">4 proteins of your choice</strong> for this customized crowd-pleaser tray (serves 5–7 people):</p>
+        <div class="bg-bbq-black/80 border border-bbq-goldDark/40 rounded-lg p-2.5 text-[11px] text-bbq-goldLight/90">
+          <strong class="text-bbq-gold">Party Portion Guide per Selected Protein:</strong><br>
+          Lamb Chops (6 pcs) &bull; Chicken Wings (12 pcs) &bull; Turkey Wings (6 pcs) &bull; Full Portion Beef Suya &bull; Chicken Thighs (6 pcs) &bull; Chicken Kebabs (4 sticks) &bull; Croaker Fish Cuts (4 pcs)
+        </div>
+      </div>
       <div id="mixed-tray-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       <div class="flex items-center justify-between pt-2 border-t border-bbq-border">
         <span id="mixed-tray-count" class="text-xs font-bold text-bbq-gold">0 / 4 selected</span>
@@ -793,8 +820,8 @@
         category: 'single',
         name: 'Turkey Wings BOX',
         price: 8.00,
-        description: 'Tender peppered grilled turkey wings (2)',
-        guide: 'Two jumbo turkey wings slow-braised for tenderness and finished over open charcoal with a rich, fiery Nigerian peppered glaze.',
+        description: 'Flavourfully spiced flame-grilled BBQ turkey wings (2)',
+        guide: 'Two jumbo turkey wings slow-braised for tenderness and finished over open charcoal with our flavourfully spiced BBQ pepper glaze.',
         allergens: ['Soy', 'Mustard'],
         tag: null
       },
@@ -814,7 +841,7 @@
         name: 'Chicken Thighs BOX',
         price: 7.00,
         description: 'Soft, juicy grilled chicken thighs (3)',
-        guide: 'Three boneless or bone-in chicken thighs marinated in aromatic ginger-garlic and flame-grilled to lock in rich, savoury juices.',
+        guide: 'Three juicy chicken thighs marinated in aromatic ginger-garlic and flame-grilled to lock in rich, savoury juices.',
         allergens: ['Soy', 'Mustard'],
         tag: null
       },
@@ -833,8 +860,8 @@
       {
         id: 'duo-lamb-kebabs',
         category: 'duo',
-        name: 'Lamb Chops(6) + Kebabs(2)',
-        price: 27.00,
+        name: 'Lamb Chops (6) + Kebabs (2)',
+        price: 28.00,
         description: 'Flame-grilled lamb chops (6) paired with flame-grilled chicken skewers with veggies (2)',
         guide: 'Six herb-crusted lamb chops alongside two smoky chicken and bell pepper skewers.',
         allergens: ['Soy', 'Mustard'],
@@ -844,9 +871,9 @@
         id: 'duo-fish-turkey',
         category: 'duo',
         name: 'Fish Cuts (2) + Turkey (4)',
-        price: 17.00,
-        description: 'Seasoned croaker fish cuts (2) paired with tender peppered grilled turkey wings (4)',
-        guide: 'Surf-and-turf Nigerian style: spicy herb-glazed croaker cuts paired with four peppered turkey wings.',
+        price: 22.00,
+        description: 'Seasoned croaker fish cuts (2) paired with flavourfully spiced flame-grilled turkey wings (4)',
+        guide: 'Surf-and-turf Nigerian style: spicy herb-glazed croaker cuts paired with four flavourfully spiced grilled turkey wings.',
         allergens: ['Fish', 'Soy', 'Mustard'],
         tag: null
       },
@@ -868,7 +895,7 @@
         name: 'The Crowd Pleaser',
         price: 55.00,
         description: 'Beef Suya + Chicken Wings (15) + Turkey Wings (6)',
-        guide: 'Built for sharing: smoky Beef Suya, 15 spicy chicken wings, and 6 peppered turkey wings.',
+        guide: 'Built for sharing: smoky Beef Suya, 15 spicy chicken wings, and 6 flame-grilled BBQ turkey wings.',
         allergens: ['Peanuts', 'Soy', 'Mustard'],
         tag: 'Most Popular'
       },
@@ -888,7 +915,7 @@
         name: 'Seafood & Poultry',
         price: 50.00,
         description: 'Fish Cuts (6) + Chicken Wings (12) + Turkey Wings (4)',
-        guide: 'Six herb-glazed croaker fish cuts paired with a dozen spicy chicken wings and 4 tender turkey wings.',
+        guide: 'Six herb-glazed croaker fish cuts paired with a dozen spicy chicken wings and 4 flame-grilled turkey wings.',
         allergens: ['Fish', 'Soy', 'Mustard'],
         tag: null
       },
@@ -897,8 +924,8 @@
         category: 'trio',
         name: 'The Feast',
         price: 75.00,
-        description: 'Chicken Kebabs (6) + Beef Suya + Lamb Chops (9)',
-        guide: 'A festive banquet of 6 veggie-studded chicken skewers, signature Beef Suya, and 9 flame-grilled lamb chops.',
+        description: 'Chicken Kebabs (6) + Beef Suya + Lamb Chops (6)',
+        guide: 'A festive banquet of 6 veggie-studded chicken skewers, signature Beef Suya, and 6 flame-grilled lamb chops.',
         allergens: ['Peanuts', 'Soy', 'Mustard'],
         tag: '✨ Holiday Feast'
       },
@@ -907,10 +934,10 @@
       {
         id: 'sharing-mega-grill',
         category: 'sharing',
-        name: 'Mega Grill Platter',
-        price: 95.00,
-        description: 'Suya, Lamb Chops(8), Chicken Wings (15), Turkey Wings (10), Kebabs(6) & Chicken Thighs (10)',
-        guide: 'Our ultimate party centerpiece loaded with Beef Suya, 8 lamb chops, 15 wings, 10 turkey wings, 6 chicken kebabs, and 10 thighs.',
+        name: 'MEGA GRILL PLATTER',
+        price: 100.00,
+        description: 'Suya, Lamb Chops (6), Chicken Wings (15), Turkey Wings (6), Kebabs (4) & Chicken Thighs (6)',
+        guide: 'Our ultimate party centerpiece loaded with Beef Suya, 6 lamb chops, 15 spicy chicken wings, 6 flame-grilled turkey wings, 4 chicken kebabs, and 6 juicy chicken thighs. Includes complimentary Boli or Flame-Grilled Corn.',
         allergens: ['Peanuts', 'Soy', 'Mustard'],
         tag: '🎄 Festive Party Favourite'
       },
@@ -920,7 +947,7 @@
         name: 'All-Wings Platter',
         price: 42.00,
         description: 'Chicken Wings (30) & Turkey Wings (10) in signature glazes',
-        guide: 'Forty flame-grilled wings in total—30 crispy spicy chicken wings and 10 peppered turkey wings.',
+        guide: 'Forty flame-grilled wings in total—30 crispy spicy chicken wings and 10 flavourfully spiced BBQ turkey wings. Includes complimentary Boli or Flame-Grilled Corn.',
         allergens: ['Soy', 'Mustard'],
         tag: '🎄 Party Crowd-Pleaser'
       },
@@ -930,7 +957,7 @@
         name: 'Suya Lovers Platter',
         price: 55.00,
         description: 'Generous cuts of Beef & Whole Chicken Suya with extra Yaji spice',
-        guide: 'Double-hit Suya feast featuring tender Beef Suya strips and flame-roasted Chicken Suya dusted generously in extra Yaji spice.',
+        guide: 'Double-hit Suya feast featuring tender Beef Suya strips and flame-roasted Chicken Suya dusted generously in extra Yaji spice. Includes complimentary Boli or Flame-Grilled Corn.',
         allergens: ['Peanuts', 'Mustard'],
         tag: '🎄 Festive Party Favourite'
       },
@@ -938,23 +965,24 @@
         id: 'sharing-mixed-protein',
         category: 'sharing',
         name: 'Mixed Protein Tray',
-        price: 68.00,
-        description: 'Customized crowd-pleaser with any 4 proteins of choice',
-        guide: 'Choose any 4 of our signature flame-grilled proteins arranged on a large party tray.',
+        price: 80.00,
+        description: 'Custom 4-Protein Tray — Customized crowd-pleaser with any 4 proteins of choice (e.g., Lamb Chops (6), Chicken Wings (12), Turkey Wings (6) & Beef Suya — serves 5–7)',
+        guide: 'Choose any 4 of our signature flame-grilled proteins in generous party portions (such as 6 Lamb Chops, 12 Chicken Wings, 6 Turkey Wings, and Beef Suya) arranged on a large sharing tray for 5–7 guests. Includes complimentary Boli or Flame-Grilled Corn.',
         allergens: ['Peanuts', 'Fish', 'Soy', 'Mustard'],
         tag: 'Custom 4-Protein Tray',
         isCustomMixed: true
       }
     ];
 
+    // Builder Proteins with piece count per portion for clear quantity breakdown
     const builderProteins = [
-      { id: 'bp-suya', name: 'Beef Suya', price: 36.00, allergens: ['Peanuts', 'Mustard'] },
-      { id: 'bp-lamb', name: 'Lamb Chops (6 pieces)', price: 22.00, allergens: ['Soy', 'Mustard'] },
-      { id: 'bp-fish', name: 'Croaker Fish Cuts (2 pieces)', price: 11.00, allergens: ['Fish', 'Mustard'] },
-      { id: 'bp-turkey', name: 'Turkey Wings (2 pieces)', price: 8.00, allergens: ['Soy', 'Mustard'] },
-      { id: 'bp-kebabs', name: 'Chicken Kebabs (2 sticks)', price: 10.00, allergens: ['Mustard'] },
-      { id: 'bp-thighs', name: 'Chicken Thighs (3 pieces)', price: 7.00, allergens: ['Soy', 'Mustard'] },
-      { id: 'bp-wings', name: 'Chicken Wings (10 wings)', price: 9.50, allergens: ['Soy', 'Mustard'] }
+      { id: 'bp-turkey', name: 'Turkey Wings', unitLabel: '2 pcs / portion', pcsPerPortion: 2, unitName: 'pcs', price: 8.00, allergens: ['Soy', 'Mustard'] },
+      { id: 'bp-suya', name: 'Beef Suya', unitLabel: '1 portion', pcsPerPortion: 1, unitName: 'portion', price: 36.00, allergens: ['Peanuts', 'Mustard'] },
+      { id: 'bp-lamb', name: 'Lamb Chops', unitLabel: '6 pcs / portion', pcsPerPortion: 6, unitName: 'pcs', price: 22.00, allergens: ['Soy', 'Mustard'] },
+      { id: 'bp-wings', name: 'Chicken Wings', unitLabel: '10 wings / portion', pcsPerPortion: 10, unitName: 'wings', price: 9.50, allergens: ['Soy', 'Mustard'] },
+      { id: 'bp-thighs', name: 'Chicken Thighs', unitLabel: '3 pcs / portion', pcsPerPortion: 3, unitName: 'pcs', price: 7.00, allergens: ['Soy', 'Mustard'] },
+      { id: 'bp-kebabs', name: 'Chicken Kebabs', unitLabel: '2 sticks / portion', pcsPerPortion: 2, unitName: 'sticks', price: 10.00, allergens: ['Mustard'] },
+      { id: 'bp-fish', name: 'Croaker Fish Cuts', unitLabel: '2 pcs / portion', pcsPerPortion: 2, unitName: 'pcs', price: 11.00, allergens: ['Fish', 'Mustard'] }
     ];
 
     const builderSides = [
@@ -966,8 +994,10 @@
     ];
 
     let cart = [];
-    let selectedBuilderProteins = [];
-    let selectedBuilderSides = [];
+    // Map of proteinId -> quantity (e.g., { 'bp-turkey': 3 })
+    let builderProteinQtys = {};
+    // Map of sideId -> quantity (e.g., { 'bs-boli': 2 })
+    let builderSideQtys = {};
     let selectedMixedTrayProteins = [];
     let activeAllergen = null;
 
@@ -1057,84 +1087,154 @@
       updateCartUI();
     });
 
-    // 4. BUILD YOUR OWN PLATTER LOGIC
+    // 4. BUILD YOUR OWN PLATTER WITH QUANTITY STEPPERS
     function renderPlatterBuilder() {
       const proteinsContainer = document.getElementById('builder-proteins-list');
       const sidesContainer = document.getElementById('builder-sides-list');
 
       proteinsContainer.innerHTML = builderProteins.map(p => {
-        const isSelected = selectedBuilderProteins.includes(p.id);
+        const qty = builderProteinQtys[p.id] || 0;
+        const isSelected = qty > 0;
+        const lineTotal = qty * p.price;
+        const totalPieces = qty * p.pcsPerPortion;
+
         return `
-          <button type="button" data-action="toggle-builder-protein" data-id="${p.id}" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${isSelected ? 'bg-bbq-red/25 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300 hover:border-bbq-goldDark'}">
-            <div class="flex items-center justify-between font-bold text-sm pointer-events-none">
-              <span>${p.name}</span>
-              <span class="text-bbq-gold">£${p.price.toFixed(2)}</span>
+          <div class="p-3.5 rounded-xl border transition flex flex-col justify-between gap-2.5 ${isSelected ? 'bg-bbq-red/20 border-bbq-gold text-white shadow-[0_0_15px_rgba(212,175,55,0.16)]' : 'bg-bbq-black border-bbq-border text-gray-300'}">
+            <div>
+              <div class="flex items-start justify-between gap-2 font-bold text-sm">
+                <div>
+                  <span class="block text-white">${p.name}</span>
+                  <span class="text-[11px] font-medium text-bbq-goldLight/80">${p.unitLabel}</span>
+                </div>
+                <span class="text-bbq-gold shrink-0">£${p.price.toFixed(2)}</span>
+              </div>
+              <span class="text-[11px] text-gray-400 block mt-1">Allergens: ${p.allergens.join(', ')}</span>
             </div>
-            <span class="text-[11px] text-gray-400 block mt-1 pointer-events-none">Allergens: ${p.allergens.join(', ')}</span>
-          </button>
+
+            <div class="flex items-center justify-between pt-2 border-t border-bbq-border/70">
+              <span class="text-[11px] font-bold ${isSelected ? 'text-bbq-gold' : 'text-gray-500'}">
+                ${isSelected ? `${qty} portion${qty > 1 ? 's' : ''} (${totalPieces} ${p.unitName}) = £${lineTotal.toFixed(2)}` : '0 portions'}
+              </span>
+              <div class="flex items-center gap-1.5 bg-bbq-dark border border-bbq-goldDark/60 rounded-lg p-1">
+                <button type="button" data-action="builder-protein-dec" data-id="${p.id}" aria-label="Decrease ${p.name}" class="w-7 h-7 rounded-md bg-bbq-black hover:bg-bbq-red text-white font-extrabold text-sm flex items-center justify-center transition cursor-pointer">
+                  -
+                </button>
+                <span class="min-w-[24px] text-center text-xs font-black text-bbq-gold">${qty}</span>
+                <button type="button" data-action="builder-protein-inc" data-id="${p.id}" aria-label="Increase ${p.name}" class="w-7 h-7 rounded-md bg-bbq-red hover:bg-bbq-redBright text-white font-extrabold text-sm flex items-center justify-center transition cursor-pointer">
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
         `;
       }).join('');
 
       sidesContainer.innerHTML = builderSides.map(s => {
-        const isSelected = selectedBuilderSides.includes(s.id);
+        const qty = builderSideQtys[s.id] || 0;
+        const isSelected = qty > 0;
+
         return `
-          <button type="button" data-action="toggle-builder-side" data-id="${s.id}" class="w-full flex items-center justify-between p-3 rounded-xl border text-sm font-semibold transition cursor-pointer ${isSelected ? 'bg-bbq-gold/20 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300 hover:border-bbq-goldDark'}">
-            <span>${s.name}</span>
-            <span class="text-bbq-gold">+£${s.price.toFixed(2)}</span>
-          </button>
+          <div class="w-full flex items-center justify-between p-3 rounded-xl border text-sm font-semibold transition ${isSelected ? 'bg-bbq-gold/15 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300'}">
+            <div>
+              <span class="block">${s.name}</span>
+              <span class="text-xs text-bbq-gold">£${s.price.toFixed(2)} each</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-bbq-dark border border-bbq-goldDark/60 rounded-lg p-1">
+              <button type="button" data-action="builder-side-dec" data-id="${s.id}" aria-label="Decrease ${s.name}" class="w-7 h-7 rounded-md bg-bbq-black hover:bg-bbq-red text-white font-extrabold text-sm flex items-center justify-center transition cursor-pointer">
+                -
+              </button>
+              <span class="min-w-[24px] text-center text-xs font-black text-bbq-gold">${qty}</span>
+              <button type="button" data-action="builder-side-inc" data-id="${s.id}" aria-label="Increase ${s.name}" class="w-7 h-7 rounded-md bg-bbq-gold hover:bg-bbq-goldLight text-bbq-black font-extrabold text-sm flex items-center justify-center transition cursor-pointer">
+                +
+              </button>
+            </div>
+          </div>
         `;
       }).join('');
 
       updateBuilderSummary();
     }
 
-    function toggleBuilderProtein(id) {
-      const idx = selectedBuilderProteins.indexOf(id);
-      if (idx > -1) {
-        selectedBuilderProteins.splice(idx, 1);
+    function changeBuilderProteinQty(id, delta) {
+      const current = builderProteinQtys[id] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete builderProteinQtys[id];
       } else {
-        if (selectedBuilderProteins.length >= 6) {
-          showToast('Maximum 6 proteins per custom platter.');
-          return;
-        }
-        selectedBuilderProteins.push(id);
+        builderProteinQtys[id] = next;
       }
       renderPlatterBuilder();
     }
 
-    function toggleBuilderSide(id) {
-      const idx = selectedBuilderSides.indexOf(id);
-      if (idx > -1) {
-        selectedBuilderSides.splice(idx, 1);
+    function changeBuilderSideQty(id, delta) {
+      const current = builderSideQtys[id] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete builderSideQtys[id];
       } else {
-        selectedBuilderSides.push(id);
+        builderSideQtys[id] = next;
       }
       renderPlatterBuilder();
     }
 
     function updateBuilderSummary() {
-      const count = selectedBuilderProteins.length;
-      document.getElementById('builder-count').textContent = `${count} / 6`;
+      let totalProteinPortions = 0;
+      let proteinSum = 0;
+      const breakdownLines = [];
 
-      const proteinSum = selectedBuilderProteins.reduce((sum, id) => {
-        const item = builderProteins.find(p => p.id === id);
-        return sum + (item ? item.price : 0);
-      }, 0);
+      builderProteins.forEach(p => {
+        const qty = builderProteinQtys[p.id] || 0;
+        if (qty > 0) {
+          totalProteinPortions += qty;
+          const lineCost = qty * p.price;
+          proteinSum += lineCost;
+          const totalPcs = qty * p.pcsPerPortion;
+          breakdownLines.push(
+            `<div class="flex justify-between items-center">
+              <span>• <strong class="text-white">${qty}x ${p.name}</strong> (${totalPcs} ${p.unitName})</span>
+              <span class="text-bbq-gold font-bold">£${lineCost.toFixed(2)}</span>
+            </div>`
+          );
+        }
+      });
 
-      const sideSum = selectedBuilderSides.reduce((sum, id) => {
-        const item = builderSides.find(s => s.id === id);
-        return sum + (item ? item.price : 0);
-      }, 0);
+      let totalSidePortions = 0;
+      let sideSum = 0;
+
+      builderSides.forEach(s => {
+        const qty = builderSideQtys[s.id] || 0;
+        if (qty > 0) {
+          totalSidePortions += qty;
+          const lineCost = qty * s.price;
+          sideSum += lineCost;
+          breakdownLines.push(
+            `<div class="flex justify-between items-center">
+              <span>• <strong class="text-bbq-goldLight">${qty}x ${s.name}</strong></span>
+              <span class="text-bbq-gold font-bold">£${lineCost.toFixed(2)}</span>
+            </div>`
+          );
+        }
+      });
 
       const total = proteinSum + sideSum;
+      document.getElementById('builder-count').textContent = `${totalProteinPortions}`;
       document.getElementById('builder-total').textContent = `£${total.toFixed(2)}`;
+      document.getElementById('builder-pieces-badge').textContent = `${totalProteinPortions} protein portion${totalProteinPortions !== 1 ? 's' : ''}${totalSidePortions ? ` + ${totalSidePortions} side${totalSidePortions !== 1 ? 's' : ''}` : ''}`;
+
+      const breakdownContainer = document.getElementById('builder-live-breakdown');
+      if (breakdownLines.length === 0) {
+        breakdownContainer.innerHTML = `<p class="text-gray-500 italic">No portions selected yet. Tap + on any protein to start building.</p>`;
+      } else {
+        breakdownContainer.innerHTML = breakdownLines.join('');
+      }
 
       const btn = document.getElementById('add-custom-platter-btn');
       const status = document.getElementById('builder-status-text');
 
-      if (count < 3) {
+      if (totalProteinPortions < 3) {
+        const remaining = 3 - totalProteinPortions;
         btn.disabled = true;
-        status.textContent = `Select ${3 - count} more protein${3 - count > 1 ? 's' : ''}`;
+        status.textContent = `Add ${remaining} more protein portion${remaining > 1 ? 's' : ''}`;
         status.className = 'font-bold text-bbq-gold';
       } else {
         btn.disabled = false;
@@ -1143,23 +1243,57 @@
       }
     }
 
+    document.getElementById('reset-builder-btn').addEventListener('click', () => {
+      builderProteinQtys = {};
+      builderSideQtys = {};
+      renderPlatterBuilder();
+    });
+
     document.getElementById('add-custom-platter-btn').addEventListener('click', () => {
-      if (selectedBuilderProteins.length < 3) return;
-      const pNames = selectedBuilderProteins.map(id => builderProteins.find(p => p.id === id).name);
-      const sNames = selectedBuilderSides.map(id => builderSides.find(s => s.id === id).name);
+      let totalProteinPortions = 0;
+      let totalPrice = 0;
+      const pSummary = [];
+      const sSummary = [];
 
-      const total = selectedBuilderProteins.reduce((s, id) => s + builderProteins.find(p => p.id === id).price, 0) +
-                    selectedBuilderSides.reduce((s, id) => s + builderSides.find(s => s.id === id).price, 0);
+      builderProteins.forEach(p => {
+        const qty = builderProteinQtys[p.id] || 0;
+        if (qty > 0) {
+          totalProteinPortions += qty;
+          totalPrice += qty * p.price;
+          const totalPcs = qty * p.pcsPerPortion;
+          pSummary.push(`${qty}x ${p.name} (${totalPcs} ${p.unitName})`);
+        }
+      });
 
-      const title = `Custom Platter (${pNames.join(', ')}${sNames.length ? ' + Sides: ' + sNames.join(', ') : ''})`;
-      addCustomItemToCart(title, total);
+      if (totalProteinPortions < 3) return;
 
-      selectedBuilderProteins = [];
-      selectedBuilderSides = [];
+      builderSides.forEach(s => {
+        const qty = builderSideQtys[s.id] || 0;
+        if (qty > 0) {
+          totalPrice += qty * s.price;
+          sSummary.push(`${qty}x ${s.name}`);
+        }
+      });
+
+      const title = `Custom Platter (${pSummary.join(', ')}${sSummary.length ? ' + Sides: ' + sSummary.join(', ') : ''})`;
+      addCustomItemToCart(title, totalPrice);
+
+      builderProteinQtys = {};
+      builderSideQtys = {};
       renderPlatterBuilder();
     });
 
     // 5. MIXED PROTEIN TRAY MODAL
+    const mixedTrayPartyPortions = [
+      { name: 'Lamb Chops (6 pcs)', label: 'Lamb Chops — 6 pcs' },
+      { name: 'Chicken Wings (12 pcs)', label: 'Chicken Wings — 12 pcs' },
+      { name: 'Turkey Wings (6 pcs)', label: 'Turkey Wings — 6 pcs' },
+      { name: 'Beef Suya (Full Party Portion)', label: 'Beef Suya — Full Party Portion' },
+      { name: 'Chicken Thighs (6 pcs)', label: 'Chicken Thighs — 6 pcs' },
+      { name: 'Chicken Kebabs (4 sticks)', label: 'Chicken Kebabs — 4 sticks' },
+      { name: 'Croaker Fish Cuts (4 pcs)', label: 'Croaker Fish Cuts — 4 pcs' }
+    ];
+
     function openMixedTrayModal() {
       selectedMixedTrayProteins = [];
       renderMixedTrayOptions();
@@ -1168,11 +1302,11 @@
 
     function renderMixedTrayOptions() {
       const container = document.getElementById('mixed-tray-options');
-      container.innerHTML = builderProteins.map(p => {
+      container.innerHTML = mixedTrayPartyPortions.map(p => {
         const active = selectedMixedTrayProteins.includes(p.name);
         return `
           <button type="button" data-action="toggle-mixed-protein" data-name="${p.name}" class="p-3 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${active ? 'bg-bbq-red/30 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300'}">
-            ${p.name}
+            ${p.label}
           </button>
         `;
       }).join('');
@@ -1193,7 +1327,7 @@
 
     document.getElementById('confirm-mixed-tray-btn').addEventListener('click', () => {
       if (selectedMixedTrayProteins.length !== 4) return;
-      addCustomItemToCart(`Mixed Protein Tray (${selectedMixedTrayProteins.join(', ')})`, 68.00);
+      addCustomItemToCart(`Mixed Protein Tray (${selectedMixedTrayProteins.join(', ')})`, 80.00);
       document.getElementById('mixed-tray-modal').classList.add('hidden');
     });
 
@@ -1242,6 +1376,12 @@
       updateCartUI();
     }
 
+    function removeCartItem(index) {
+      if (!cart[index]) return;
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
     function updateCartUI() {
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById('cart-badge').textContent = totalItems;
@@ -1262,10 +1402,15 @@
               <h4 class="font-bold text-xs text-white leading-snug">${item.name}</h4>
               <span class="text-xs font-extrabold text-bbq-gold">£${(item.price * item.qty).toFixed(2)}</span>
             </div>
-            <div class="flex items-center gap-2 bg-bbq-dark border border-bbq-border rounded-lg px-2 py-1">
-              <button type="button" data-action="qty-dec" data-index="${idx}" class="text-gray-400 hover:text-white font-bold px-2 py-1 cursor-pointer">-</button>
-              <span class="text-xs font-extrabold text-white">${item.qty}</span>
-              <button type="button" data-action="qty-inc" data-index="${idx}" class="text-bbq-gold hover:text-white font-bold px-2 py-1 cursor-pointer">+</button>
+            <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1.5 bg-bbq-dark border border-bbq-border rounded-lg px-2 py-1">
+                <button type="button" data-action="qty-dec" data-index="${idx}" class="text-gray-400 hover:text-white font-bold px-2 py-1 cursor-pointer">-</button>
+                <span class="text-xs font-extrabold text-white">${item.qty}</span>
+                <button type="button" data-action="qty-inc" data-index="${idx}" class="text-bbq-gold hover:text-white font-bold px-2 py-1 cursor-pointer">+</button>
+              </div>
+              <button type="button" data-action="remove-item" data-index="${idx}" title="Remove item" class="text-gray-500 hover:text-bbq-redBright p-1.5 cursor-pointer">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
             </div>
           </div>
         `).join('');
@@ -1274,6 +1419,7 @@
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       document.getElementById('cart-subtotal').textContent = `£${subtotal.toFixed(2)}`;
 
+      const customerName = document.getElementById('order-customer-name').value.trim();
       const fulfillment = document.getElementById('order-fulfillment').value;
       const spice = document.getElementById('order-spice').value;
       const notes = document.getElementById('order-notes').value.trim();
@@ -1284,16 +1430,17 @@
 
       const messageText =
         `Hello EkoGrills UK! 🔥🎄 I would like to place an order:\n\n` +
+        (customerName ? `Customer Name: ${customerName}\n` : '') +
         `${orderLines}\n\n` +
         `Estimated Subtotal: £${subtotal.toFixed(2)}\n` +
-        `Option: ${fulfillment}\n` +
+        `Delivery/Collection: ${fulfillment}\n` +
         `Spice Level: ${spice}\n` +
-        (notes ? `Notes/Postcode: ${notes}\n` : '') +
-        `\n(Note: Delivery via own courier or Uber Delivery at extra cost)`;
+        (notes ? `Date/Time & Notes: ${notes}\n` : '') +
+        `\n(Note: Delivery via Customer's Own Courier or Uber Delivery at extra cost)`;
 
       const encodedMsg = encodeURIComponent(messageText);
       document.getElementById('checkout-whatsapp-link').href = `https://wa.me/447938391725?text=${encodedMsg}`;
-      document.getElementById('checkout-email-link').href = `mailto:ekogrillsuk@outlook.com?subject=${encodeURIComponent('EkoGrills UK Order Request')}&body=${encodedMsg}`;
+      document.getElementById('checkout-email-link').href = `mailto:ekogrillsuk@outlook.com?subject=${encodeURIComponent('EkoGrills UK Order Request' + (customerName ? ' - ' + customerName : ''))}&body=${encodedMsg}`;
     }
 
     // Global Delegated Event Listener for Reliable Mobile Taps
@@ -1309,11 +1456,14 @@
       if (action === 'add-item') addToCart(id);
       if (action === 'open-mixed') openMixedTrayModal();
       if (action === 'explainer') openExplainer(id);
-      if (action === 'toggle-builder-protein') toggleBuilderProtein(id);
-      if (action === 'toggle-builder-side') toggleBuilderSide(id);
+      if (action === 'builder-protein-inc') changeBuilderProteinQty(id, 1);
+      if (action === 'builder-protein-dec') changeBuilderProteinQty(id, -1);
+      if (action === 'builder-side-inc') changeBuilderSideQty(id, 1);
+      if (action === 'builder-side-dec') changeBuilderSideQty(id, -1);
       if (action === 'toggle-mixed-protein') toggleMixedProtein(name);
       if (action === 'qty-dec') updateCartQty(index, -1);
       if (action === 'qty-inc') updateCartQty(index, 1);
+      if (action === 'remove-item') removeCartItem(index);
     });
 
     // Drawer Open/Close
@@ -1332,7 +1482,7 @@
       }
     });
 
-    ['order-fulfillment', 'order-spice', 'order-notes'].forEach(id => {
+    ['order-customer-name', 'order-fulfillment', 'order-spice', 'order-notes'].forEach(id => {
       document.getElementById(id).addEventListener('input', updateCartUI);
       document.getElementById(id).addEventListener('change', updateCartUI);
     });
