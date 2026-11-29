@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EkoGrills UK — The Flavour of Mercy | Festive Flame Grilled BBQ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,46 +40,42 @@
     }
   </script>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
     body {
       background-color: #080808;
       color: #F3F4F6;
       overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
     }
 
-    /* Prominent, Non-Blocking Falling Snow Canvas (Never Intercepts Mobile Taps or Clicks) */
+    /* Non-blocking Falling Snow Canvas */
     #snow-canvas {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      pointer-events: none !important;
-      user-select: none;
+      pointer-events: none;
       z-index: 25;
     }
 
-    /* Eliminate 300ms mobile tap delay & ensure immediate first-tap firing on iOS/Android */
-    button, a, label, input, select, .menu-card, [role="button"] {
+    /* Eliminate 300ms mobile tap delay & prevent mobile hover-state swallowing */
+    button, a, label, input, select, .menu-card {
       touch-action: manipulation;
       -webkit-tap-highlight-color: rgba(212, 175, 55, 0.25);
     }
 
-    /* Prevent mobile browsers from consuming the first tap on :hover pseudo-states */
+    button i, button span, a i, a span {
+      pointer-events: none;
+    }
+
     @media (hover: none) {
       .pdf-card-frame:hover {
-        transform: none !important;
+        transform: none;
       }
     }
 
     /* Custom Scrollbars */
     ::-webkit-scrollbar {
       width: 8px;
-      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #0D0D0D;
@@ -90,14 +86,6 @@
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #D4AF37;
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
     }
 
     /* Signature Gold & Orange Brand Title Gradient */
@@ -116,41 +104,40 @@
 
     .pdf-card-frame {
       background: #101010;
-      border: 1px solid rgba(197, 160, 89, 0.45);
+      border: 1px solid rgba(197, 160, 89, 0.4);
       box-shadow: inset 0 0 0 2px #080808, inset 0 0 0 3px rgba(197, 160, 89, 0.14);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      transition: all 0.25s ease;
     }
     .pdf-card-frame:hover {
       border-color: #D4AF37;
-      box-shadow: inset 0 0 0 2px #080808, inset 0 0 0 3px rgba(212, 175, 55, 0.45), 0 8px 24px rgba(220, 38, 38, 0.16);
+      box-shadow: inset 0 0 0 2px #080808, inset 0 0 0 3px rgba(212, 175, 55, 0.45), 0 8px 24px rgba(220, 38, 38, 0.14);
       transform: translateY(-2px);
     }
 
     /* Festive Edition Card Frame */
     .festive-showcase-frame {
-      background: radial-gradient(circle at top right, rgba(20, 83, 45, 0.34), rgba(107, 17, 17, 0.28) 48%, #0E0E0E 100%);
+      background: radial-gradient(circle at top right, rgba(20, 83, 45, 0.28), rgba(107, 17, 17, 0.22) 48%, #0E0E0E 100%);
       border: 2px solid #D4AF37;
-      box-shadow: inset 0 0 0 3px #080808, inset 0 0 0 4px rgba(212, 175, 55, 0.5), 0 12px 35px rgba(212, 175, 55, 0.18);
+      box-shadow: inset 0 0 0 3px #080808, inset 0 0 0 4px rgba(212, 175, 55, 0.45), 0 12px 35px rgba(212, 175, 55, 0.14);
     }
 
     .flame-glow {
-      box-shadow: 0 0 24px rgba(220, 38, 38, 0.4);
+      box-shadow: 0 0 24px rgba(220, 38, 38, 0.38);
     }
 
     .gold-glow {
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.28);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.25);
     }
 
     .allergen-highlight {
       border-color: #EF4444 !important;
-      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.55) !important;
-      background-color: rgba(127, 29, 29, 0.2) !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.5) !important;
+      background-color: rgba(127, 29, 29, 0.18) !important;
     }
 
     .modal-backdrop {
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      background-color: rgba(0, 0, 0, 0.86);
+      background-color: rgba(0, 0, 0, 0.85);
     }
 
     @keyframes fairyTwinkle {
@@ -164,28 +151,30 @@
 </head>
 <body class="antialiased selection:bg-bbq-gold selection:text-bbq-black">
 
-  <!-- Prominent Non-Blocking Falling Snow Canvas Overlay -->
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <!-- Non-blocking Visible Falling Snow Canvas Overlay -->
+  <canvas id="snow-canvas"></canvas>
 
-  <!-- TOP CHRISTMAS PRE-ORDER ANNOUNCEMENT BANNER -->
+  <!-- TOP CHRISTMAS PRE-ORDER ANNOUNCEMENT BANNER WITH LIVE COUNTDOWN -->
   <div class="relative z-50 bg-gradient-to-r from-[#6B1111] via-[#991B1B] to-[#6B1111] border-b border-bbq-gold text-center px-3 py-2.5 shadow-md">
-    <a href="#festive-special" class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs sm:text-sm font-bold tracking-wide text-bbq-goldLight hover:text-white transition">
+    <a href="#festive-special" class="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-bold tracking-wide text-bbq-goldLight hover:text-white transition">
       <span>🎄 CHRISTMAS PRE-ORDERS OPEN: Order the Festive Sharing Tray by 20th Dec for Christmas Day Delivery!</span>
-      <span class="underline text-bbq-gold uppercase text-[11px] font-extrabold ml-1">View Feast &rarr;</span>
+      <span id="top-countdown-badge" class="bg-bbq-black/90 text-bbq-gold border border-bbq-gold/70 font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+        ⏳ Loading countdown...
+      </span>
     </a>
   </div>
 
-  <!-- STICKY NAVIGATION HEADER (Clean, No 'Scan to Chat' Banner Link) -->
+  <!-- STICKY NAVIGATION HEADER -->
   <header class="sticky top-0 z-40 bg-bbq-black/95 backdrop-blur-md border-b border-bbq-goldDark/50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Brand Identity with Official Flame-Knight Emblem + Festive Santa Hat -->
+      <!-- Brand Identity -->
       <a href="#" class="flex items-center gap-3 group">
         <div class="w-12 h-12 rounded-xl bg-bbq-dark border border-bbq-gold flex items-center justify-center overflow-hidden shadow-lg group-hover:scale-105 transition">
-          <svg viewBox="0 0 120 120" class="w-11 h-11" aria-label="EkoGrills UK Flame Emblem">
+          <!-- Official Flame Knight Emblem SVG with Festive Santa Hat -->
+          <svg viewBox="0 0 120 120" class="w-11 h-11">
             <path d="M60 12 C42 35, 22 50, 32 82 C25 70, 20 55, 26 42 C12 62, 18 90, 42 102 C35 88, 38 72, 48 62 C44 76, 52 94, 62 106 C76 92, 85 75, 78 55 C88 65, 92 82, 82 98 C102 85, 106 58, 92 38 C94 50, 88 60, 82 64 C86 44, 72 26, 60 12 Z" fill="#EF4444"/>
             <path d="M60 26 C48 44, 36 58, 44 82 C50 68, 56 62, 60 52 C64 62, 70 68, 76 82 C84 58, 72 44, 60 26 Z" fill="#F59E0B"/>
             <circle cx="60" cy="44" r="11" fill="#FFFFFF" stroke="#6B1111" stroke-width="2.5"/>
-            <!-- Festive Santa Hat -->
             <path d="M47 42 C48 30, 62 24, 74 32 L78 39 L48 42 Z" fill="#DC2626"/>
             <rect x="46" y="39" width="26" height="4" rx="2" fill="#FFFFFF"/>
             <circle cx="78" cy="39" r="3" fill="#FFFFFF"/>
@@ -220,11 +209,11 @@
       </nav>
 
       <!-- Right Actions: Direct Phone & Cart -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-3">
         <a href="tel:07938391725" class="hidden sm:flex items-center gap-2 text-xs font-bold bg-bbq-card hover:bg-bbq-dark text-bbq-goldLight px-3.5 py-2.5 rounded-lg border border-bbq-goldDark/50 transition">
           <i class="fa-solid fa-phone text-bbq-gold"></i> 07938391725
         </a>
-        <button type="button" id="open-cart-btn" class="relative bg-bbq-red hover:bg-bbq-redBright active:scale-95 text-white font-bold px-4 py-2.5 rounded-lg border border-bbq-gold/60 flex items-center gap-2.5 transition flame-glow cursor-pointer">
+        <button type="button" id="open-cart-btn" class="relative bg-bbq-red hover:bg-bbq-redBright text-white font-bold px-4 py-2.5 rounded-lg border border-bbq-gold/60 flex items-center gap-2.5 transition flame-glow cursor-pointer">
           <i class="fa-solid fa-fire-burner"></i>
           <span class="hidden sm:inline">Order</span>
           <span id="cart-badge" class="bg-bbq-black text-bbq-gold border border-bbq-gold text-xs font-black px-2 py-0.5 rounded-full">0</span>
@@ -234,29 +223,29 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section class="relative overflow-hidden border-b border-bbq-goldDark/40 py-12 sm:py-20 px-4">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(20,83,45,0.24),_rgba(220,38,38,0.14)_45%,_transparent_75%)] pointer-events-none"></div>
-    <div class="max-w-5xl mx-auto text-center relative z-10 pdf-double-frame bg-bbq-black/90 p-7 sm:p-14 rounded-2xl">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bbq-pine/45 border border-bbq-gold text-bbq-goldLight text-xs font-bold uppercase tracking-widest mb-6">
+  <section class="relative overflow-hidden border-b border-bbq-goldDark/40 py-14 sm:py-20 px-4">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(20,83,45,0.22),_rgba(220,38,38,0.12)_45%,_transparent_75%)] pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto text-center relative z-10 pdf-double-frame bg-bbq-black/90 p-8 sm:p-14 rounded-2xl">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bbq-pine/40 border border-bbq-gold text-bbq-goldLight text-xs font-bold uppercase tracking-widest mb-6">
         <span>🎄</span> Authentic Flame Grilled BBQ — Festive Edition
       </div>
       <h1 class="font-serif text-4xl sm:text-6xl font-black tracking-wide mb-4 brand-gradient-text">
         EKOGRILLS UK
       </h1>
-      <p class="font-serif text-lg sm:text-2xl text-bbq-goldLight/95 tracking-widest mb-6">
+      <p class="font-serif text-lg sm:text-2xl text-bbq-goldLight/90 tracking-widest mb-6">
         The Flavour of Mercy — Authentic Flame Grilled BBQ
       </p>
       <p class="text-gray-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
         Slow-seared over live charcoal flames and basted in our signature Nigerian <strong class="text-bbq-gold">Yaji</strong> spice blends. Order individual protein boxes, festive sharing trays, or customize your own feast for pickup or Uber delivery.
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-        <a href="#festive-special" class="bg-gradient-to-r from-[#14532D] to-[#166534] hover:from-[#166534] hover:to-[#15803D] text-white font-bold px-6 sm:px-7 py-3.5 rounded-xl border-2 border-bbq-gold transition flex items-center gap-2 gold-glow">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#festive-special" class="bg-gradient-to-r from-[#14532D] to-[#166534] hover:from-[#166534] hover:to-[#15803D] text-white font-bold px-7 py-3.5 rounded-xl border-2 border-bbq-gold transition flex items-center gap-2 gold-glow">
           <span>🎅</span> View Christmas Special
         </a>
-        <a href="#menu-section" class="bg-bbq-red hover:bg-bbq-redBright text-white font-bold px-6 sm:px-7 py-3.5 rounded-xl border border-bbq-gold transition flame-glow flex items-center gap-2">
+        <a href="#menu-section" class="bg-bbq-red hover:bg-bbq-redBright text-white font-bold px-7 py-3.5 rounded-xl border border-bbq-gold transition flame-glow flex items-center gap-2">
           <i class="fa-solid fa-utensils"></i> Explore Full Menu
         </a>
-        <a href="#custom-builder" class="bg-bbq-dark hover:bg-bbq-card text-bbq-gold font-bold px-6 sm:px-7 py-3.5 rounded-xl border border-bbq-gold transition flex items-center gap-2">
+        <a href="#custom-builder" class="bg-bbq-dark hover:bg-bbq-card text-bbq-gold font-bold px-7 py-3.5 rounded-xl border border-bbq-gold transition flex items-center gap-2">
           <i class="fa-solid fa-sliders"></i> Build Your Own Platter
         </a>
       </div>
@@ -264,7 +253,7 @@
   </section>
 
   <!-- FESTIVE HOLIDAY CATERING & FREE SIDE BANNER -->
-  <section class="bg-gradient-to-r from-[#0E2918] via-[#14532D]/75 to-[#0E2918] border-b border-bbq-gold py-4 px-4 relative z-10">
+  <section class="bg-gradient-to-r from-[#0E2918] via-[#14532D]/70 to-[#0E2918] border-b border-bbq-gold py-4 px-4 relative z-10">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
       <div class="flex items-center justify-center md:justify-start gap-3">
         <span class="text-2xl fairy-twinkle">🎄</span>
@@ -272,7 +261,7 @@
           <p class="font-serif font-bold text-bbq-gold text-sm sm:text-base tracking-wide">
             Christmas &amp; New Year Catering Open — Pre-Book Your Holiday Platters
           </p>
-          <p class="text-xs sm:text-sm text-bbq-goldLight/95">
+          <p class="text-xs sm:text-sm text-bbq-goldLight/90">
             ✨ <strong class="text-white">December Gift:</strong> Complimentary portion of <strong class="text-bbq-gold">Fried Plantain (Boli)</strong> or <strong class="text-bbq-gold">Flame-Grilled Corn</strong> with any Sharing Tray!
           </p>
         </div>
@@ -285,8 +274,8 @@
 
   <!-- SEARCH & ALLERGEN FILTER CONTROL BAR -->
   <section id="menu-section" class="sticky top-20 z-30 bg-bbq-dark/95 backdrop-blur-md border-b border-bbq-goldDark/40 py-4 px-4">
-    <div class="max-w-7xl mx-auto space-y-3.5">
-      <div class="flex flex-col lg:flex-row gap-3.5 justify-between items-stretch lg:items-center">
+    <div class="max-w-7xl mx-auto space-y-4">
+      <div class="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
         <!-- Live Search -->
         <div class="relative flex-1 max-w-md">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-bbq-gold text-sm"></i>
@@ -298,22 +287,22 @@
           <span class="text-xs font-bold uppercase tracking-wider text-bbq-gold mr-1">
             <i class="fa-solid fa-shield-halved mr-1"></i> Highlight Allergens:
           </span>
-          <button type="button" data-allergen="Peanuts" class="allergen-filter-btn text-xs font-semibold px-3 py-2 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
+          <button type="button" data-allergen="Peanuts" class="allergen-filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
             Peanuts (Yaji)
           </button>
-          <button type="button" data-allergen="Fish" class="allergen-filter-btn text-xs font-semibold px-3 py-2 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
+          <button type="button" data-allergen="Fish" class="allergen-filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
             Fish
           </button>
-          <button type="button" data-allergen="Mustard" class="allergen-filter-btn text-xs font-semibold px-3 py-2 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
+          <button type="button" data-allergen="Mustard" class="allergen-filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
             Mustard
           </button>
-          <button type="button" data-allergen="Soy" class="allergen-filter-btn text-xs font-semibold px-3 py-2 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
+          <button type="button" data-allergen="Soy" class="allergen-filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
             Soy
           </button>
-          <button type="button" data-allergen="Gluten" class="allergen-filter-btn text-xs font-semibold px-3 py-2 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
+          <button type="button" data-allergen="Gluten" class="allergen-filter-btn text-xs font-semibold px-3 py-1.5 rounded-lg bg-bbq-black border border-gray-700 text-gray-300 hover:border-bbq-red transition cursor-pointer">
             Gluten
           </button>
-          <button type="button" id="clear-allergen-btn" class="hidden text-xs font-bold px-3 py-2 rounded-lg bg-bbq-red text-white hover:bg-bbq-redBright transition cursor-pointer">
+          <button type="button" id="clear-allergen-btn" class="hidden text-xs font-bold px-2.5 py-1.5 rounded-lg bg-bbq-red text-white hover:bg-bbq-redBright transition cursor-pointer">
             Clear
           </button>
         </div>
@@ -321,22 +310,22 @@
 
       <!-- Category Tabs -->
       <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-        <button type="button" data-cat="all" class="cat-tab-btn active bg-bbq-gold text-bbq-black font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg whitespace-nowrap transition cursor-pointer">
+        <button type="button" data-cat="all" class="cat-tab-btn active bg-bbq-gold text-bbq-black font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-lg whitespace-nowrap transition cursor-pointer">
           All Menu
         </button>
-        <button type="button" data-cat="single" class="cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg whitespace-nowrap transition cursor-pointer">
+        <button type="button" data-cat="single" class="cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-lg whitespace-nowrap transition cursor-pointer">
           1. Single Protein Boxes
         </button>
-        <button type="button" data-cat="duo" class="cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg whitespace-nowrap transition cursor-pointer">
+        <button type="button" data-cat="duo" class="cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-lg whitespace-nowrap transition cursor-pointer">
           2. Duo Mix Platters
         </button>
-        <button type="button" data-cat="trio" class="cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg whitespace-nowrap transition cursor-pointer">
+        <button type="button" data-cat="trio" class="cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-lg whitespace-nowrap transition cursor-pointer">
           3. Trio Combo Platters
         </button>
-        <button type="button" data-cat="sharing" class="cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg whitespace-nowrap transition cursor-pointer">
+        <button type="button" data-cat="sharing" class="cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-lg whitespace-nowrap transition cursor-pointer">
           🎄 4. Sharing Trays &amp; Christmas Special
         </button>
-        <a href="#custom-builder" class="bg-bbq-red/20 text-bbq-goldLight border border-bbq-red hover:bg-bbq-red hover:text-white font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg whitespace-nowrap transition">
+        <a href="#custom-builder" class="bg-bbq-red/20 text-bbq-goldLight border border-bbq-red hover:bg-bbq-red hover:text-white font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-lg whitespace-nowrap transition">
           5. Build Your Own Platter
         </a>
       </div>
@@ -392,14 +381,19 @@
 
       <!-- FEATURED CHRISTMAS SPECIAL SHOWCASE CARD -->
       <div id="festive-special" class="menu-card festive-showcase-frame rounded-2xl p-6 sm:p-8 mb-8 relative overflow-hidden" data-allergens="Peanuts,Soy,Mustard">
-        <!-- Gold Limited Christmas Edition Ribbon Badge -->
+        <!-- Gold Limited Christmas Edition Ribbon Badge + Live Countdown -->
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div class="inline-flex items-center gap-2 bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#C5A059] text-bbq-black font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
             <span>🎄</span> LIMITED CHRISTMAS EDITION
           </div>
-          <span class="text-xs font-bold text-bbq-goldLight bg-bbq-black/80 border border-bbq-gold/50 px-3 py-1 rounded-full">
-            Pre-Order Window: Open until Sunday, 20th Dec 2026
-          </span>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-bbq-goldLight bg-bbq-black/80 border border-bbq-gold/50 px-3 py-1 rounded-full">
+              Pre-Order Cutoff: Sunday, 20th Dec 2026
+            </span>
+            <span id="card-countdown-badge" class="text-xs font-mono font-extrabold text-bbq-gold bg-bbq-black border border-bbq-red px-3 py-1 rounded-full">
+              ⏳ Calculating...
+            </span>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -408,23 +402,17 @@
             <div class="flex items-start gap-4">
               <!-- Festive Santa Claus Pitmaster SVG Illustration -->
               <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-bbq-black border-2 border-bbq-gold flex items-center justify-center shadow-lg">
-                <svg viewBox="0 0 100 100" class="w-14 h-14 sm:w-16 sm:h-16" aria-label="Santa Pitmaster Illustration">
-                  <!-- Santa Hat -->
+                <svg viewBox="0 0 100 100" class="w-14 h-14 sm:w-16 sm:h-16">
                   <path d="M22 44 C26 18, 56 12, 76 28 L84 36 L24 44 Z" fill="#DC2626"/>
                   <circle cx="85" cy="37" r="6" fill="#FFFFFF"/>
                   <rect x="20" y="40" width="56" height="8" rx="4" fill="#FFFFFF"/>
-                  <!-- Face -->
                   <circle cx="48" cy="56" r="16" fill="#FDE68A"/>
-                  <!-- Eyes & Rosy Cheeks -->
                   <circle cx="42" cy="52" r="2" fill="#1F2937"/>
                   <circle cx="54" cy="52" r="2" fill="#1F2937"/>
                   <circle cx="38" cy="57" r="3" fill="#FCA5A5" opacity="0.8"/>
                   <circle cx="58" cy="57" r="3" fill="#FCA5A5" opacity="0.8"/>
-                  <!-- Fluffy Beard -->
                   <path d="M30 56 C28 76, 42 86, 48 86 C54 86, 68 76, 66 56 C60 62, 36 62, 30 56 Z" fill="#FFFFFF"/>
-                  <!-- Mustache -->
                   <path d="M36 60 Q48 55 60 60 Q54 66 48 62 Q42 66 36 60 Z" fill="#F3F4F6"/>
-                  <!-- Gold Holly Accent -->
                   <circle cx="26" cy="40" r="2.5" fill="#D4AF37"/>
                 </svg>
               </div>
@@ -439,14 +427,14 @@
             </div>
 
             <!-- Tray Contents Breakdown -->
-            <ul class="space-y-2.5 text-sm text-gray-200 bg-bbq-black/75 border border-bbq-goldDark/40 rounded-xl p-4">
+            <ul class="space-y-2.5 text-sm text-gray-200 bg-bbq-black/70 border border-bbq-goldDark/40 rounded-xl p-4">
               <li class="flex items-start gap-2.5">
                 <span class="text-bbq-gold font-bold mt-0.5">🦃</span>
-                <span><strong class="text-bbq-goldLight">The Festive Centrepiece:</strong> Honey &amp; Yaji-Glazed Turkey Wings (10) — combining classic Christmas turkey with our signature suya spice kick.</span>
+                <span><strong class="text-bbq-goldLight">The Festive Centrepiece:</strong> Flavourfully Spiced Flame-Grilled BBQ Turkey Wings (10) — tender, smoky turkey wings basted in our rich signature BBQ pepper glaze.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-bbq-redBright font-bold mt-0.5">🔥</span>
-                <span><strong class="text-bbq-goldLight">Signature Suya:</strong> Double portion of Premium Beef Suya with extra Yaji spice, crisp red onions, and cherry tomatoes.</span>
+                <span><strong class="text-bbq-goldLight">Signature Suya:</strong> Generous portion of Premium Beef Suya with extra Yaji spice, crisp red onions, and cherry tomatoes.</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="text-bbq-orange font-bold mt-0.5">🍖</span>
@@ -465,27 +453,27 @@
           </div>
 
           <!-- Right Tier Selector & Dec 25 Pre-Order Controls -->
-          <div class="lg:col-span-4 bg-bbq-black/95 border border-bbq-gold rounded-xl p-5 space-y-4">
+          <div class="lg:col-span-4 bg-bbq-black/90 border border-bbq-gold rounded-xl p-5 space-y-4">
             <div>
               <label for="festive-tier-select" class="block text-xs font-extrabold uppercase tracking-wider text-bbq-gold mb-2">
                 Select Feast Size (Serves 6–8)
               </label>
-              <select id="festive-tier-select" class="w-full bg-bbq-dark border border-bbq-gold text-white text-sm font-bold rounded-lg px-3.5 py-3 outline-none">
-                <option value="95" data-label="Standard Feast (Serves 6)">Standard Feast — £95.00</option>
-                <option value="110" data-label="Deluxe Showstopper (Serves 8 + Extra Lamb &amp; Suya)">Deluxe Showstopper — £110.00</option>
+              <select id="festive-tier-select" class="w-full bg-bbq-dark border border-bbq-gold text-white text-sm font-bold rounded-lg px-3.5 py-2.5 outline-none">
+                <option value="100" data-label="Standard Feast (Serves 6)">Standard Feast (Serves 6) — £100.00</option>
+                <option value="120" data-label="Deluxe Showstopper (Serves 8 + Extra Lamb &amp; Suya)">Deluxe Showstopper (Serves 8) — £120.00</option>
               </select>
             </div>
 
             <div class="flex items-baseline justify-between border-t border-bbq-border pt-3">
               <span class="text-xs uppercase tracking-wider text-gray-400 font-bold">Festive Price</span>
-              <span id="festive-price-display" class="font-serif text-3xl font-black text-bbq-gold">£95.00</span>
+              <span id="festive-price-display" class="font-serif text-3xl font-black text-bbq-gold">£100.00</span>
             </div>
 
             <div class="space-y-2.5">
-              <button type="button" id="add-festive-cart-btn" class="w-full bg-bbq-red hover:bg-bbq-redBright active:scale-95 text-white font-extrabold text-sm py-3.5 px-4 rounded-xl border border-bbq-gold transition flame-glow flex items-center justify-center gap-2 cursor-pointer">
+              <button type="button" id="add-festive-cart-btn" class="w-full bg-bbq-red hover:bg-bbq-redBright text-white font-extrabold text-sm py-3 px-4 rounded-xl border border-bbq-gold transition flame-glow flex items-center justify-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-calendar-check"></i> Pre-Order for Dec 25
               </button>
-              <a id="festive-whatsapp-direct" href="https://wa.me/447938391725?text=Hello%20EkoGrills%20UK!%20%F0%9F%8E%84%20I%20would%20like%20to%20pre-order%20The%20Ekogrills%20Festive%20Mercy%20Feast%20(Standard%20Feast%20-%20%C2%A395.00)%20for%20Christmas%20Day%20(25th%20December)." target="_blank" rel="noopener noreferrer" class="w-full bg-[#14532D] hover:bg-[#166534] active:scale-95 text-white font-bold text-xs py-3 px-4 rounded-xl border border-bbq-gold/60 transition flex items-center justify-center gap-2">
+              <a id="festive-whatsapp-direct" href="https://wa.me/447938391725?text=Hello%20EkoGrills%20UK!%20%F0%9F%8E%84%20I%20would%20like%20to%20pre-order%20The%20Ekogrills%20Festive%20Mercy%20Feast%20(Standard%20Feast%20(Serves%206)%20-%20%C2%A3100.00)%20for%20Christmas%20Day%20(25th%20December)." target="_blank" rel="noopener noreferrer" class="w-full bg-[#14532D] hover:bg-[#166534] text-white font-bold text-xs py-2.5 px-4 rounded-xl border border-bbq-gold/60 transition flex items-center justify-center gap-2">
                 <i class="fa-brands fa-whatsapp text-base text-green-400"></i> Direct Pre-Book on WhatsApp
               </a>
             </div>
@@ -509,7 +497,7 @@
           </h2>
           <p class="text-sm text-bbq-goldLight/80 mt-1">Fully customizable platters tailored to your taste.</p>
         </div>
-        <div class="bg-bbq-black border border-bbq-gold px-4 py-2.5 rounded-xl text-right">
+        <div class="bg-bbq-black border border-bbq-gold px-4 py-2 rounded-xl text-right">
           <span class="text-xs text-gray-400 block">Selected Proteins: <strong id="builder-count" class="text-bbq-gold">0 / 6</strong> (Min 3)</span>
           <span class="font-serif text-xl font-black text-white">Total: <span id="builder-total" class="text-bbq-gold">£0.00</span></span>
         </div>
@@ -539,7 +527,7 @@
               <span class="text-gray-400">Platter Status:</span>
               <span id="builder-status-text" class="font-bold text-bbq-gold">Select at least 3 proteins</span>
             </div>
-            <button type="button" id="add-custom-platter-btn" disabled class="w-full bg-bbq-red disabled:bg-gray-800 disabled:text-gray-500 disabled:border-gray-700 hover:bg-bbq-redBright active:scale-95 text-white font-extrabold py-3.5 px-5 rounded-xl border border-bbq-gold transition cursor-pointer">
+            <button type="button" id="add-custom-platter-btn" disabled class="w-full bg-bbq-red disabled:bg-gray-800 disabled:text-gray-500 disabled:border-gray-700 hover:bg-bbq-redBright text-white font-extrabold py-3.5 px-5 rounded-xl border border-bbq-gold transition cursor-pointer">
               Add Custom Platter to Order
             </button>
           </div>
@@ -547,7 +535,7 @@
       </div>
     </section>
 
-    <!-- CATERING & WHATSAPP QR SECTION (Using logo.png with Automatic SVG Fallback) -->
+    <!-- CATERING & TAP TO CHAT WHATSAPP SECTION -->
     <section id="catering-section" class="pdf-card-frame rounded-2xl p-6 sm:p-10">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <div class="md:col-span-8 space-y-4">
@@ -585,35 +573,17 @@
           </div>
         </div>
 
-        <!-- Official Red-Bordered WhatsApp QR Code (logo.png + SVG fallback) -->
+        <!-- TAP TO CHAT WHATSAPP CARD -->
         <div class="md:col-span-4 flex flex-col items-center justify-center bg-bbq-black border-2 border-bbq-gold rounded-2xl p-6 text-center">
-          <a href="https://wa.me/447938391725?text=Hello%20EkoGrills%20UK!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="bg-white p-2.5 rounded-xl border-4 border-bbq-red shadow-lg mb-3 block hover:scale-105 active:scale-95 transition">
-            <img src="logo.png" alt="Scan or Tap to Chat on WhatsApp with EkoGrills UK" class="w-40 h-40 object-contain rounded-md" onerror="this.style.display='none'; document.getElementById('qr-svg-fallback').classList.remove('hidden');">
-            <!-- Automatic SVG Fallback if logo.png is unavailable -->
-            <svg id="qr-svg-fallback" viewBox="0 0 120 120" class="w-40 h-40 hidden" aria-hidden="true">
-              <rect width="120" height="120" fill="#FFFFFF"/>
-              <rect x="8" y="8" width="28" height="28" fill="none" stroke="#DC2626" stroke-width="5"/>
-              <rect x="16" y="16" width="12" height="12" fill="#DC2626"/>
-              <rect x="84" y="8" width="28" height="28" fill="none" stroke="#DC2626" stroke-width="5"/>
-              <rect x="92" y="16" width="12" height="12" fill="#DC2626"/>
-              <rect x="8" y="84" width="28" height="28" fill="none" stroke="#DC2626" stroke-width="5"/>
-              <rect x="16" y="92" width="12" height="12" fill="#DC2626"/>
-              <g fill="#111111">
-                <rect x="44" y="10" width="6" height="6"/><rect x="56" y="10" width="6" height="12"/><rect x="68" y="16" width="8" height="6"/>
-                <rect x="44" y="26" width="12" height="6"/><rect x="64" y="28" width="6" height="8"/>
-                <rect x="10" y="44" width="12" height="6"/><rect x="28" y="44" width="8" height="8"/><rect x="14" y="58" width="6" height="14"/>
-                <rect x="84" y="44" width="10" height="6"/><rect x="100" y="48" width="10" height="10"/><rect x="86" y="64" width="12" height="6"/>
-                <rect x="44" y="84" width="8" height="12"/><rect x="58" y="88" width="12" height="6"/><rect x="76" y="84" width="14" height="14"/>
-                <rect x="48" y="102" width="16" height="8"/><rect x="96" y="96" width="14" height="14"/>
-              </g>
-              <circle cx="60" cy="60" r="16" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2"/>
-              <path d="M60 48 C54 55, 52 62, 57 69 C59 64, 61 62, 63 69 C68 62, 66 55, 60 48 Z" fill="#DC2626"/>
-            </svg>
+          <a href="https://wa.me/447938391725?text=Hello%20EkoGrills%20UK!%20%F0%9F%94%A5%20I%20would%20like%20to%20place%20an%20order%20or%20enquire%20about%20catering." target="_blank" rel="noopener noreferrer" class="group flex flex-col items-center justify-center w-full py-4 px-5 rounded-2xl bg-gradient-to-b from-[#14532D]/40 to-bbq-dark border border-[#25D366]/60 hover:border-[#25D366] transition shadow-lg">
+            <div class="w-20 h-20 rounded-full bg-[#25D366] flex items-center justify-center shadow-[0_0_25px_rgba(37,211,102,0.45)] group-hover:scale-105 transition mb-4">
+              <i class="fa-brands fa-whatsapp text-white text-5xl"></i>
+            </div>
+            <span class="font-serif font-extrabold text-base tracking-widest text-bbq-gold uppercase">
+              TAP TO CHAT
+            </span>
+            <span class="text-xs text-gray-300 mt-1">Direct WhatsApp Ordering</span>
           </a>
-          <span class="font-serif font-extrabold text-sm tracking-widest text-bbq-gold uppercase">
-            SCAN OR TAP TO CHAT
-          </span>
-          <span class="text-xs text-gray-400 mt-1">Instant WhatsApp Ordering</span>
         </div>
       </div>
     </section>
@@ -635,7 +605,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
           <div class="bg-bbq-black border border-bbq-border p-4 rounded-xl">
             <strong class="text-bbq-redBright uppercase block mb-1">Peanuts (Groundnuts)</strong>
-            <p class="text-gray-400">Present in our authentic Nigerian <strong>Yaji</strong> spice blend (roasted groundnut kulikuli powder) used on Beef Suya, Chicken Suya, and Festive Turkey Wings.</p>
+            <p class="text-gray-400">Present in our authentic Nigerian <strong>Yaji</strong> spice blend (roasted groundnut kulikuli powder) used on Beef Suya, Chicken Suya, and Festive Platters.</p>
           </div>
           <div class="bg-bbq-black border border-bbq-border p-4 rounded-xl">
             <strong class="text-bbq-redBright uppercase block mb-1">Fish</strong>
@@ -676,36 +646,36 @@
           <i class="fa-solid fa-fire text-bbq-redBright text-lg"></i>
           <h3 class="font-serif font-extrabold text-lg text-bbq-gold tracking-wide">YOUR GRILL ORDER</h3>
         </div>
-        <button type="button" id="close-cart-btn" class="text-gray-400 hover:text-white p-2.5 rounded-lg text-lg cursor-pointer" aria-label="Close Cart">
+        <button type="button" id="close-cart-btn" class="text-gray-400 hover:text-white p-2 rounded-lg text-lg cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <!-- Drawer Items Body -->
-      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
 
       <!-- Checkout Controls -->
-      <div class="p-5 border-t border-bbq-goldDark/50 bg-bbq-black space-y-3.5">
+      <div class="p-5 border-t border-bbq-goldDark/50 bg-bbq-black space-y-4">
         <!-- Delivery & Holiday Notice -->
         <div class="bg-bbq-card border border-bbq-gold/60 rounded-xl p-3 text-xs text-bbq-goldLight space-y-1">
           <p class="font-bold text-bbq-gold"><i class="fa-solid fa-truck-fast mr-1"></i> Delivery &amp; Festive Pre-Order Info:</p>
           <p class="text-gray-300 leading-relaxed">
-            For delivery orders, either use your own delivery/courier or we can dispatch via <strong>Uber Delivery at an extra cost</strong>. Pre-book Christmas &amp; New Year platters early to lock in your slot!
+            For delivery orders, you may arrange your own courier pickup or we can dispatch via <strong>Uber Delivery at an extra cost</strong>. Pre-book Christmas &amp; New Year platters early to lock in your slot!
           </p>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="order-fulfillment" class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Collection / Delivery</label>
-            <select id="order-fulfillment" class="w-full bg-bbq-dark border border-bbq-border text-white text-xs font-semibold rounded-lg px-2.5 py-2.5 outline-none">
-              <option value="Self Pickup / Own Courier">Self Pickup / Own Courier</option>
+            <select id="order-fulfillment" class="w-full bg-bbq-dark border border-bbq-border text-white text-xs font-semibold rounded-lg px-2.5 py-2 outline-none">
+              <option value="Customer Pickup / Own Courier">Self Pickup / Own Courier</option>
               <option value="Uber Delivery (Extra Cost)">Uber Delivery (Extra Cost)</option>
               <option value="Christmas Day Pre-Order (25 Dec)">🎄 Christmas Day Pre-Order (25 Dec)</option>
             </select>
           </div>
           <div>
             <label for="order-spice" class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Spice &amp; Yaji Level</label>
-            <select id="order-spice" class="w-full bg-bbq-dark border border-bbq-border text-white text-xs font-semibold rounded-lg px-2.5 py-2.5 outline-none">
+            <select id="order-spice" class="w-full bg-bbq-dark border border-bbq-border text-white text-xs font-semibold rounded-lg px-2.5 py-2 outline-none">
               <option value="Signature Standard Yaji">Signature Standard Yaji</option>
               <option value="Mild Spice">Mild Spice</option>
               <option value="Extra Hot Pepper & Yaji">Extra Hot Pepper &amp; Yaji 🔥</option>
@@ -713,7 +683,7 @@
           </div>
         </div>
 
-        <input type="text" id="order-notes" placeholder="Add delivery postcode, preferred date/time, or allergy notes..." class="w-full bg-bbq-dark border border-bbq-border focus:border-bbq-gold rounded-lg px-3 py-2.5 text-xs text-white placeholder-gray-500 outline-none">
+        <input type="text" id="order-notes" placeholder="Add delivery postcode, preferred date/time, or allergy notes..." class="w-full bg-bbq-dark border border-bbq-border focus:border-bbq-gold rounded-lg px-3 py-2 text-xs text-white placeholder-gray-500 outline-none">
 
         <div class="flex items-center justify-between pt-1">
           <span class="text-sm font-bold text-gray-400">Estimated Subtotal</span>
@@ -721,10 +691,10 @@
         </div>
 
         <div class="grid grid-cols-1 gap-2.5">
-          <a id="checkout-whatsapp-link" href="https://wa.me/447938391725" target="_blank" rel="noopener noreferrer" class="w-full bg-[#16A34A] hover:bg-[#15803D] active:scale-95 text-white font-extrabold text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-lg">
+          <a id="checkout-whatsapp-link" href="https://wa.me/447938391725" target="_blank" rel="noopener noreferrer" class="w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-lg">
             <i class="fa-brands fa-whatsapp text-lg"></i> Send Order via WhatsApp
           </a>
-          <a id="checkout-email-link" href="mailto:ekogrillsuk@outlook.com" class="w-full bg-bbq-dark hover:bg-bbq-card active:scale-95 text-bbq-goldLight border border-bbq-goldDark/60 font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+          <a id="checkout-email-link" href="mailto:ekogrillsuk@outlook.com" class="w-full bg-bbq-dark hover:bg-bbq-card text-bbq-goldLight border border-bbq-goldDark/60 font-bold text-xs py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition">
             <i class="fa-solid fa-envelope"></i> Send Order via Email
           </a>
         </div>
@@ -737,7 +707,7 @@
     <div class="bg-bbq-dark border-2 border-bbq-gold rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-bbq-border pb-3">
         <h3 class="font-serif text-xl font-extrabold text-bbq-gold">MIXED PROTEIN TRAY — £68.00</h3>
-        <button type="button" id="close-mixed-modal" class="text-gray-400 hover:text-white p-2 text-lg cursor-pointer" aria-label="Close Mixed Tray Modal">
+        <button type="button" id="close-mixed-modal" class="text-gray-400 hover:text-white text-lg cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -745,7 +715,7 @@
       <div id="mixed-tray-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       <div class="flex items-center justify-between pt-2 border-t border-bbq-border">
         <span id="mixed-tray-count" class="text-xs font-bold text-bbq-gold">0 / 4 selected</span>
-        <button type="button" id="confirm-mixed-tray-btn" disabled class="bg-bbq-red disabled:bg-gray-800 disabled:text-gray-500 text-white font-bold text-xs px-5 py-3 rounded-xl border border-bbq-gold transition cursor-pointer">
+        <button type="button" id="confirm-mixed-tray-btn" disabled class="bg-bbq-red disabled:bg-gray-800 disabled:text-gray-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl border border-bbq-gold transition cursor-pointer">
           Add Mixed Tray to Order
         </button>
       </div>
@@ -757,7 +727,7 @@
     <div class="bg-bbq-dark border-2 border-bbq-gold rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-bbq-border pb-3">
         <span class="text-xs font-extrabold uppercase tracking-widest text-bbq-gold">Pitmaster's Grill Guide</span>
-        <button type="button" id="close-explainer-modal" class="text-gray-400 hover:text-white p-2 text-lg cursor-pointer" aria-label="Close Grill Guide">
+        <button type="button" id="close-explainer-modal" class="text-gray-400 hover:text-white text-lg cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -775,7 +745,7 @@
 
   <!-- APPLICATION LOGIC -->
   <script>
-    // 1. MENU DATA (Exact Wording + Culinary Explanations + Allergens)
+    // 1. MENU DATA
     const menuItems = [
       // Single Protein Boxes
       {
@@ -1001,7 +971,7 @@
     let selectedMixedTrayProteins = [];
     let activeAllergen = null;
 
-    // 2. RENDER MENU CARDS (Using Event Delegation for Guaranteed Mobile Tap Firing)
+    // 2. RENDER MENU CARDS
     function renderMenus() {
       const categories = ['single', 'duo', 'trio', 'sharing'];
       const searchQuery = document.getElementById('menu-search').value.toLowerCase().trim();
@@ -1036,13 +1006,13 @@
             <div class="pt-3 border-t border-bbq-border/80 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                 <span class="text-gray-400">Allergens: <strong class="text-gray-200">${item.allergens.join(', ')}</strong></span>
-                <button type="button" data-action="guide" data-id="${item.id}" class="text-bbq-gold hover:text-bbq-goldLight font-bold underline py-1 px-1.5 cursor-pointer">
+                <button type="button" data-action="explainer" data-id="${item.id}" class="text-bbq-gold hover:text-bbq-goldLight font-bold underline cursor-pointer">
                   Grill Guide
                 </button>
               </div>
-              <button type="button" data-action="${item.isCustomMixed ? 'mixed-modal' : 'add-item'}" data-id="${item.id}" class="w-full bg-bbq-red hover:bg-bbq-redBright active:scale-95 text-white font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-lg border border-bbq-gold/50 transition flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fa-solid ${item.isCustomMixed ? 'fa-sliders' : 'fa-plus'} pointer-events-none"></i>
-                <span class="pointer-events-none">${item.isCustomMixed ? 'Choose 4 Proteins' : 'Add To Order'}</span>
+              <button type="button" data-action="${item.isCustomMixed ? 'open-mixed' : 'add-item'}" data-id="${item.id}" class="w-full bg-bbq-red hover:bg-bbq-redBright text-white font-bold text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg border border-bbq-gold/50 transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid ${item.isCustomMixed ? 'fa-sliders' : 'fa-plus'}"></i>
+                <span>${item.isCustomMixed ? 'Choose 4 Proteins' : 'Add To Order'}</span>
               </button>
             </div>
           `;
@@ -1057,27 +1027,6 @@
         festiveCard.classList.remove('allergen-highlight');
       }
     }
-
-    // Delegated click handler on <main> so dynamic menu buttons, builder options, and guides fire reliably on mobile touch
-    document.querySelector('main').addEventListener('click', (e) => {
-      const target = e.target.closest('[data-action]');
-      if (!target) return;
-
-      const action = target.getAttribute('data-action');
-      const id = target.getAttribute('data-id');
-
-      if (action === 'add-item') {
-        addToCart(id);
-      } else if (action === 'mixed-modal') {
-        openMixedTrayModal();
-      } else if (action === 'guide') {
-        openExplainer(id);
-      } else if (action === 'toggle-protein') {
-        toggleBuilderProtein(id);
-      } else if (action === 'toggle-side') {
-        toggleBuilderSide(id);
-      }
-    });
 
     // 3. FESTIVE SHOWSTOPPER CARD HANDLERS
     const festiveTierSelect = document.getElementById('festive-tier-select');
@@ -1116,7 +1065,7 @@
       proteinsContainer.innerHTML = builderProteins.map(p => {
         const isSelected = selectedBuilderProteins.includes(p.id);
         return `
-          <button type="button" data-action="toggle-protein" data-id="${p.id}" class="text-left p-3.5 rounded-xl border transition active:scale-95 cursor-pointer ${isSelected ? 'bg-bbq-red/25 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300 hover:border-bbq-goldDark'}">
+          <button type="button" data-action="toggle-builder-protein" data-id="${p.id}" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${isSelected ? 'bg-bbq-red/25 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300 hover:border-bbq-goldDark'}">
             <div class="flex items-center justify-between font-bold text-sm pointer-events-none">
               <span>${p.name}</span>
               <span class="text-bbq-gold">£${p.price.toFixed(2)}</span>
@@ -1129,9 +1078,9 @@
       sidesContainer.innerHTML = builderSides.map(s => {
         const isSelected = selectedBuilderSides.includes(s.id);
         return `
-          <button type="button" data-action="toggle-side" data-id="${s.id}" class="w-full flex items-center justify-between p-3.5 rounded-xl border text-sm font-semibold transition active:scale-95 cursor-pointer ${isSelected ? 'bg-bbq-gold/20 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300 hover:border-bbq-goldDark'}">
-            <span class="pointer-events-none">${s.name}</span>
-            <span class="text-bbq-gold pointer-events-none">+£${s.price.toFixed(2)}</span>
+          <button type="button" data-action="toggle-builder-side" data-id="${s.id}" class="w-full flex items-center justify-between p-3 rounded-xl border text-sm font-semibold transition cursor-pointer ${isSelected ? 'bg-bbq-gold/20 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300 hover:border-bbq-goldDark'}">
+            <span>${s.name}</span>
+            <span class="text-bbq-gold">+£${s.price.toFixed(2)}</span>
           </button>
         `;
       }).join('');
@@ -1222,7 +1171,7 @@
       container.innerHTML = builderProteins.map(p => {
         const active = selectedMixedTrayProteins.includes(p.name);
         return `
-          <button type="button" data-mixed-name="${p.name}" class="mixed-opt-btn p-3.5 rounded-xl border text-left text-xs font-bold transition active:scale-95 cursor-pointer ${active ? 'bg-bbq-red/30 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300'}">
+          <button type="button" data-action="toggle-mixed-protein" data-name="${p.name}" class="p-3 rounded-xl border text-left text-xs font-bold transition cursor-pointer ${active ? 'bg-bbq-red/30 border-bbq-gold text-white' : 'bg-bbq-black border-bbq-border text-gray-300'}">
             ${p.name}
           </button>
         `;
@@ -1232,10 +1181,7 @@
       document.getElementById('confirm-mixed-tray-btn').disabled = selectedMixedTrayProteins.length !== 4;
     }
 
-    document.getElementById('mixed-tray-options').addEventListener('click', (e) => {
-      const btn = e.target.closest('.mixed-opt-btn');
-      if (!btn) return;
-      const name = btn.getAttribute('data-mixed-name');
+    function toggleMixedProtein(name) {
       const idx = selectedMixedTrayProteins.indexOf(name);
       if (idx > -1) {
         selectedMixedTrayProteins.splice(idx, 1);
@@ -1243,7 +1189,7 @@
         selectedMixedTrayProteins.push(name);
       }
       renderMixedTrayOptions();
-    });
+    }
 
     document.getElementById('confirm-mixed-tray-btn').addEventListener('click', () => {
       if (selectedMixedTrayProteins.length !== 4) return;
@@ -1269,12 +1215,6 @@
       document.getElementById('explainer-modal').classList.add('hidden');
     });
 
-    document.getElementById('explainer-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'explainer-modal') {
-        document.getElementById('explainer-modal').classList.add('hidden');
-      }
-    });
-
     // 7. CART & DIRECT WHATSAPP / EMAIL LINKS
     function addToCart(id) {
       const item = menuItems.find(m => m.id === id);
@@ -1291,6 +1231,15 @@
       }
       updateCartUI();
       showToast(`Added "${name}" to order`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
     }
 
     function updateCartUI() {
@@ -1314,9 +1263,9 @@
               <span class="text-xs font-extrabold text-bbq-gold">£${(item.price * item.qty).toFixed(2)}</span>
             </div>
             <div class="flex items-center gap-2 bg-bbq-dark border border-bbq-border rounded-lg px-2 py-1">
-              <button type="button" data-cart-idx="${idx}" data-delta="-1" class="cart-qty-btn text-gray-400 hover:text-white font-bold px-2 py-1 cursor-pointer">-</button>
+              <button type="button" data-action="qty-dec" data-index="${idx}" class="text-gray-400 hover:text-white font-bold px-2 py-1 cursor-pointer">-</button>
               <span class="text-xs font-extrabold text-white">${item.qty}</span>
-              <button type="button" data-cart-idx="${idx}" data-delta="1" class="cart-qty-btn text-bbq-gold hover:text-white font-bold px-2 py-1 cursor-pointer">+</button>
+              <button type="button" data-action="qty-inc" data-index="${idx}" class="text-bbq-gold hover:text-white font-bold px-2 py-1 cursor-pointer">+</button>
             </div>
           </div>
         `).join('');
@@ -1347,19 +1296,24 @@
       document.getElementById('checkout-email-link').href = `mailto:ekogrillsuk@outlook.com?subject=${encodeURIComponent('EkoGrills UK Order Request')}&body=${encodedMsg}`;
     }
 
-    // Delegated cart +/- buttons for mobile reliability
-    document.getElementById('cart-items-container').addEventListener('click', (e) => {
-      const btn = e.target.closest('.cart-qty-btn');
-      if (!btn) return;
-      const idx = parseInt(btn.getAttribute('data-cart-idx'), 10);
-      const delta = parseInt(btn.getAttribute('data-delta'), 10);
-      if (!isNaN(idx) && cart[idx]) {
-        cart[idx].qty += delta;
-        if (cart[idx].qty <= 0) {
-          cart.splice(idx, 1);
-        }
-        updateCartUI();
-      }
+    // Global Delegated Event Listener for Reliable Mobile Taps
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+
+      const action = target.getAttribute('data-action');
+      const id = target.getAttribute('data-id');
+      const index = parseInt(target.getAttribute('data-index'), 10);
+      const name = target.getAttribute('data-name');
+
+      if (action === 'add-item') addToCart(id);
+      if (action === 'open-mixed') openMixedTrayModal();
+      if (action === 'explainer') openExplainer(id);
+      if (action === 'toggle-builder-protein') toggleBuilderProtein(id);
+      if (action === 'toggle-builder-side') toggleBuilderSide(id);
+      if (action === 'toggle-mixed-protein') toggleMixedProtein(name);
+      if (action === 'qty-dec') updateCartQty(index, -1);
+      if (action === 'qty-inc') updateCartQty(index, 1);
     });
 
     // Drawer Open/Close
@@ -1389,9 +1343,9 @@
     document.querySelectorAll('.cat-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.cat-tab-btn').forEach(b => {
-          b.className = 'cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg whitespace-nowrap transition cursor-pointer';
+          b.className = 'cat-tab-btn bg-bbq-black text-gray-300 border border-bbq-goldDark/40 hover:border-bbq-gold font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-lg whitespace-nowrap transition cursor-pointer';
         });
-        btn.className = 'cat-tab-btn active bg-bbq-gold text-bbq-black font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-lg whitespace-nowrap transition cursor-pointer';
+        btn.className = 'cat-tab-btn active bg-bbq-gold text-bbq-black font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-lg whitespace-nowrap transition cursor-pointer';
 
         const cat = btn.getAttribute('data-cat');
         document.querySelectorAll('.menu-category-block').forEach(section => {
@@ -1441,10 +1395,40 @@
       setTimeout(() => toast.classList.add('opacity-0'), 2400);
     }
 
-    // 9. ENHANCED HIGH-VISIBILITY FESTIVE FALLING SNOW CANVAS
+    // 9. LIVE CHRISTMAS PRE-ORDER COUNTDOWN TIMER (Sunday, 20th Dec 2026 23:59:59 GMT)
+    (function initCountdown() {
+      const targetTime = new Date('2026-12-20T23:59:59Z').getTime();
+      const topBadge = document.getElementById('top-countdown-badge');
+      const cardBadge = document.getElementById('card-countdown-badge');
+
+      function updateTimer() {
+        const now = Date.now();
+        const diff = targetTime - now;
+
+        if (diff <= 0) {
+          const closedMsg = '🎄 Christmas Day Pre-Orders Closed';
+          if (topBadge) topBadge.textContent = closedMsg;
+          if (cardBadge) cardBadge.textContent = closedMsg;
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const formatted = `⏳ ${days}d ${hours}h ${mins}m ${secs}s left`;
+        if (topBadge) topBadge.textContent = formatted;
+        if (cardBadge) cardBadge.textContent = formatted;
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    })();
+
+    // 10. ENHANCED VISIBLE FALLING SNOW CANVAS (WHITE & CHAMPAGNE GOLD)
     (function initSnow() {
       const canvas = document.getElementById('snow-canvas');
-      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       let width = canvas.width = window.innerWidth;
       let height = canvas.height = window.innerHeight;
@@ -1454,32 +1438,38 @@
         height = canvas.height = window.innerHeight;
       });
 
-      const flakes = Array.from({ length: 110 }, () => ({
+      const flakes = Array.from({ length: 110 }, (_, idx) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 3.4 + 1.8, // Larger 1.8px to 5.2px flakes
-        speedY: Math.random() * 1.1 + 0.5,
-        swayAmp: Math.random() * 0.9 + 0.3,
-        swayPhase: Math.random() * Math.PI * 2,
-        opacity: Math.random() * 0.25 + 0.72 // High visibility 0.72 - 0.97
+        r: Math.random() * 3.4 + 1.8,
+        speedY: Math.random() * 1.1 + 0.45,
+        swayAngle: Math.random() * Math.PI * 2,
+        swaySpeed: Math.random() * 0.025 + 0.008,
+        isGold: idx % 4 === 0,
+        alpha: Math.random() * 0.25 + 0.72
       }));
 
       function drawSnow() {
         ctx.clearRect(0, 0, width, height);
-        ctx.save();
-        ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
-        ctx.shadowBlur = 6;
 
-        for (let i = 0; i < flakes.length; i++) {
-          const f = flakes[i];
+        flakes.forEach(f => {
+          ctx.save();
           ctx.beginPath();
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          if (f.isGold) {
+            ctx.fillStyle = `rgba(243, 229, 171, ${f.alpha})`;
+            ctx.shadowColor = 'rgba(212, 175, 55, 0.8)';
+          } else {
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+            ctx.shadowColor = 'rgba(255, 255, 255, 0.75)';
+          }
+          ctx.shadowBlur = 6;
           ctx.fill();
+          ctx.restore();
 
-          f.swayPhase += 0.018;
+          f.swayAngle += f.swaySpeed;
           f.y += f.speedY;
-          f.x += Math.sin(f.swayPhase) * f.swayAmp;
+          f.x += Math.sin(f.swayAngle) * 0.65;
 
           if (f.y > height + 8) {
             f.y = -8;
@@ -1487,9 +1477,8 @@
           }
           if (f.x > width + 8) f.x = -8;
           if (f.x < -8) f.x = width + 8;
-        }
+        });
 
-        ctx.restore();
         requestAnimationFrame(drawSnow);
       }
       drawSnow();
